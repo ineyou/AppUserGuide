@@ -114,8 +114,9 @@ $("addrow").onclick = () => { if (data) { data.rows.push(data.columns.map(() => 
 const PAGE_API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/index.html`;
 let newHtml = null, newSha = null;
 const umsg = (t, cls) => { $("updmsg").textContent = t; $("updmsg").className = cls || ""; };
-const getSha = () => { try { return localStorage.getItem("page_sha") || ""; } catch (e) { return ""; } };
-const setSha = v => { try { localStorage.setItem("page_sha", v); } catch (e) {} };
+// いま動いているページの版。ブラウザを再読み込みすると、Mac のファイルに戻るので、記録は持ち越さない
+const getSha = () => window.__pageSha || "";
+const setSha = v => { window.__pageSha = v; };
 
 async function checkUpdate() {
   if (!getTok()) { umsg("鍵を入れてから、確認してください。", "err"); return; }
