@@ -23,7 +23,6 @@
 <h1>テスト表（GitHub の JSON を読み書きする）</h1>
 <p id="note">更新テスト！！表以外の部分を更新してみます</p>
 <p id="note2">さらに更新してみたよーー〜ー</p>
-<p id="updbar"><button id="chkupd">ページの更新を確認する</button> <button id="doupd" class="primary" hidden>新しい版に更新する</button> <span id="updmsg"></span></p>
 
 <details id="tokbox" open>
   <summary>GitHub の鍵（トークン）</summary>
@@ -110,37 +109,7 @@ $("reload").onclick = load;
 $("save").onclick = save;
 $("addrow").onclick = () => { if (data) { data.rows.push(data.columns.map(() => "")); render(); } };
 
-// ---- ページ本体（HTML）の更新 ----
-const PAGE_API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/index.html`;
-let newHtml = null, newSha = null;
-const umsg = (t, cls) => { $("updmsg").textContent = t; $("updmsg").className = cls || ""; };
-// いま動いているページの版。ブラウザを再読み込みすると、Mac のファイルに戻るので、記録は持ち越さない
-const getSha = () => window.__pageSha || "";
-const setSha = v => { window.__pageSha = v; };
-
-async function checkUpdate() {
-  if (!getTok()) { umsg("鍵を入れてから、確認してください。", "err"); return; }
-  umsg("確認中…"); $("doupd").hidden = true;
-  try {
-    const r = await fetch(PAGE_API + "?t=" + Date.now(), { headers: hdr(), cache: "no-store" });
-    if (!r.ok) { umsg("確認できませんでした（" + r.status + "）。", "err"); return; }
-    const j = await r.json();
-    if (j.sha === getSha()) { umsg("このページは最新です。", "ok"); return; }
-    newSha = j.sha; newHtml = b64dec(j.content);
-    umsg("GitHub に、新しい版があります。", "ok");
-    $("doupd").hidden = false;
-  } catch (e) { umsg("通信に失敗しました：" + e.message, "err"); }
-}
-
-function applyUpdate() {
-  if (!newHtml) return;
-  setSha(newSha);
-  document.open(); document.write(newHtml); document.close();
-}
-
-$("chkupd").onclick = checkUpdate;
-$("doupd").onclick = applyUpdate;
-if (getTok()) { load(); checkUpdate(); }
+if (getTok()) load();
 })();
 </script>
 </body>
