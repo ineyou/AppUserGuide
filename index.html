@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>テスト表</title>
+<style>
+  body { font: 16px/1.6 -apple-system, "Hiragino Sans", sans-serif; margin: 0; padding: 16px; max-width: 720px; }
+  h1 { font-size: 20px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+  th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; }
+  th { background: #f2f2f2; }
+  td[contenteditable]:focus { outline: 2px solid #4a90e2; background: #eef5ff; }
+  button { font: inherit; padding: 6px 14px; border-radius: 8px; border: 1px solid #888; background: #fff; }
+  button.primary { background: #4a90e2; color: #fff; border-color: #4a90e2; }
+  #msg { margin: 8px 0; min-height: 1.6em; }
+  .err { color: #c0392b; } .ok { color: #1e8449; }
+  details { margin: 12px 0; }
+  input { font: inherit; padding: 6px; width: 100%; box-sizing: border-box; }
+</style>
+</head>
+<body>
+<h1>テスト表（GitHub の JSON を読み書きする）</h1>
+
+<details id="tokbox" open>
+  <summary>GitHub の鍵（トークン）</summary>
+  <p>この端末のブラウザにだけ保存されます。</p>
+  <input id="tok" type="password" placeholder="github_pat_...（貼り付け）" autocomplete="off">
+  <p><button id="savetok">鍵を保存して読み込む</button> <button id="forget">鍵を消す</button></p>
+</details>
+
+<div id="msg"></div>
+<div id="wrap"></div>
+<p>
+  <button id="addrow">行を足す</button>
+  <button id="reload">読み込み直す</button>
+  <button id="save" class="primary">保存（GitHub へ）</button>
+</p>
+
+<script>
+const OWNER = "ineyou", REPO = "notes-test", PATH = "data/table.json";
+const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}`;
+let data = null, sha = null;
+
+const $ = id => document.getElementById(id);
+const say = (t, cls) => { $("msg").textContent = t; $("msg").className = cls || ""; };
+const getTok = () => { try { return localStorage.getItem("gh_tok") || ""; } catch (e) { return ""; } };
+const setTok = v => { try { v ? localStorage.setItem("gh_tok", v) : localStorage.removeItem("gh_tok"); } catch (e) {} };
+const hdr = () => ({ "Authorization": "Bearer " + getTok(), "Accept": "application/vnd.github+json" });
+
+const b64enc = s => btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, "")), c => c.charCodeAt(0)));
+
+function render() {
+  const w = $("wrap");
+  w.innerHTML = "";
+  const t = document.createElement("table");
+  const hr = t.insertRow();
+  data.columns.forEach(c => { const th = document.createElement("th"); th.textContent = c; hr.appendChild(th); });
+  data.rows.forEach((row, ri) => {
+    const tr = t.insertRow();
+    data.columns.forEach((_, ci) => {
+      const td = tr.insertCell();
+      td.contentEditable = "true";
+      td.textContent = row[ci] ?? "";
+      td.addEventListener("input", () => { data.rows[ri][ci] = td.textContent; });
+    });
+  });
+  w.appendChild(t);
+}
+
+async function load() {
+  if (!getTok()) { say("鍵を入れてください。", "err"); return; }
+  say("読み込み中…");
+  try {
+    const r = await fetch(API + "?t=" + Date.now(), { headers: hdr(), cache: "no-store" });
+    if (!r.ok) { say("読み込めませんでした（" + r.status + "）。鍵や権限を確認してください。", "err"); return; }
+    const j = await r.json();
+    sha = j.sha;
+    data = JSON.parse(b64dec(j.content));
+    render();
+    say("読み込みました。", "ok");
+    $("tokbox").open = false;
+  } catch (e) { say("通信に失敗しました：" + e.message, "err"); }
+}
+
+async function save() {
+  if (!data) return;
+  say("保存中…");
+  try {
+    const body = { message: "テスト表を更新", content: b64enc(JSON.stringify(data, null, 2) + "\n"), sha };
+    const r = await fetch(API, { method: "PUT", headers: { ...hdr(), "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (r.status === 409 || r.status === 422) {
+      say("ほかの場所で先に直されています。「読み込み直す」を押して、最新を読んでから、もう一度直してください。", "err"); return;
+    }
+    if (!r.ok) { say("保存できませんでした（" + r.status + "）。", "err"); return; }
+    const j = await r.json();
+    sha = j.content.sha;
+    say("保存しました。", "ok");
+  } catch (e) { say("通信に失敗しました：" + e.message, "err"); }
+}
+
+$("savetok").onclick = () => { const v = $("tok").value.trim(); if (v) { setTok(v); $("tok").value = ""; load(); } };
+$("forget").onclick = () => { setTok(""); say("鍵を消しました。"); };
+$("reload").onclick = load;
+$("save").onclick = save;
+$("addrow").onclick = () => { if (data) { data.rows.push(data.columns.map(() => "")); render(); } };
+if (getTok()) load();
+</script>
+</body>
+</html>
