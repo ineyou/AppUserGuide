@@ -5,6 +5,11 @@
            data-current="(アプリid・任意)"
            data-icon="(アプリアイコンの相対パス・任意)">
    のように書いて閉じタグを続ける。
+
+   各ページの<head>には、更新チェック用に
+   <meta name="gh-build" content="(ビルド日時などの一意な文字列)">
+   を入れておく。中身を更新してpushするときは、このcontentの値も
+   新しくすることで、更新チェックが効くようになる。
 */
 (function () {
   var scriptEl = document.currentScript;
@@ -14,6 +19,10 @@
   var header = document.createElement("header");
   header.className = "gh-header";
 
+  var left = document.createElement("div");
+  left.className = "gh-header-left";
+  header.appendChild(left);
+
   if (icon) {
     var iconLink = document.createElement("a");
     iconLink.href = base + "index.html";
@@ -22,8 +31,18 @@
     iconImg.alt = "";
     iconImg.className = "gh-header-icon";
     iconLink.appendChild(iconImg);
-    header.appendChild(iconLink);
+    left.appendChild(iconLink);
   }
+
+  var refreshBtn = document.createElement("button");
+  refreshBtn.type = "button";
+  refreshBtn.className = "gh-header-refresh";
+  refreshBtn.setAttribute("aria-label", "最新の内容に更新");
+  refreshBtn.innerHTML =
+    '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">' +
+    '<path fill="currentColor" d="M17.65 6.35A7.95 7.95 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>' +
+    '</svg>';
+  left.appendChild(refreshBtn);
 
   var title = document.createElement("div");
   title.className = "gh-header-title";
@@ -41,4 +60,51 @@
   header.appendChild(menuBtn);
 
   document.body.insertBefore(header, document.body.firstChild);
+
+  /* ---- 更新チェック：サーバー上のこのページを取り直して、
+     gh-buildの値が変わっていたら更新があったとみなす ---- */
+  var buildMeta = document.querySelector('meta[name="gh-build"]');
+  var currentBuild = buildMeta && buildMeta.getAttribute("content");
+  var checking = false;
+
+  function setSpin(on) {
+    if (on) refreshBtn.classList.add("gh-spin");
+    else refreshBtn.classList.remove("gh-spin");
+  }
+
+  function checkForUpdate(manual) {
+    if (!currentBuild || checking) return;
+    checking = true;
+    if (manual) setSpin(true);
+    fetch(location.href, { cache: "no-store" })
+      .then(function (res) { return res.text(); })
+      .then(function (html) {
+        var m = html.match(/<meta\s+name=["']gh-build["']\s+content=["']([^"']*)["']/i);
+        var remoteBuild = m && m[1];
+        if (remoteBuild && remoteBuild !== currentBuild) {
+          location.reload();
+          return;
+        }
+        if (manual) {
+          setSpin(false);
+        }
+      })
+      .catch(function () {
+        if (manual) setSpin(false);
+      })
+      .then(function () { checking = false; });
+  }
+
+  refreshBtn.addEventListener("click", function () {
+    checkForUpdate(true);
+  });
+
+  // ページを開いてしばらくしてから1回、その後も定期的に確認する
+  setTimeout(function () { checkForUpdate(false); }, 3000);
+  setInterval(function () {
+    if (document.visibilityState === "visible") checkForUpdate(false);
+  }, 60000);
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") checkForUpdate(false);
+  });
 })();
