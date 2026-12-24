@@ -61,6 +61,60 @@
 
   document.body.insertBefore(header, document.body.firstChild);
 
+  /* ---- ドロワーメニュー：ハンバーガーで開く、中身はページごとの目次 ---- */
+  var overlay = document.createElement("div");
+  overlay.className = "gh-drawer-overlay";
+
+  var drawer = document.createElement("div");
+  drawer.className = "gh-drawer";
+
+  var drawerClose = document.createElement("button");
+  drawerClose.type = "button";
+  drawerClose.className = "gh-drawer-close";
+  drawerClose.setAttribute("aria-label", "メニューを閉じる");
+  drawerClose.innerHTML = "&times;";
+  drawer.appendChild(drawerClose);
+
+  var drawerBody = document.createElement("div");
+  drawerBody.className = "gh-drawer-body";
+  drawer.appendChild(drawerBody);
+
+  var tocTemplate = document.getElementById("gh-page-toc");
+  if (tocTemplate && "content" in tocTemplate) {
+    drawerBody.appendChild(tocTemplate.content.cloneNode(true));
+  } else {
+    var tocEmpty = document.createElement("p");
+    tocEmpty.className = "gh-drawer-empty";
+    tocEmpty.textContent = "このページの目次はありません。";
+    drawerBody.appendChild(tocEmpty);
+  }
+
+  document.body.appendChild(overlay);
+  document.body.appendChild(drawer);
+
+  function openDrawer() {
+    overlay.classList.add("gh-open");
+    drawer.classList.add("gh-open");
+    document.body.classList.add("gh-drawer-locked");
+  }
+  function closeDrawer() {
+    overlay.classList.remove("gh-open");
+    drawer.classList.remove("gh-open");
+    document.body.classList.remove("gh-drawer-locked");
+  }
+
+  menuBtn.addEventListener("click", openDrawer);
+  drawerClose.addEventListener("click", closeDrawer);
+  overlay.addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeDrawer();
+  });
+  // 目次のリンクをタップしたら、ジャンプと同時にドロワーを閉じる
+  drawerBody.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a") : null;
+    if (a) closeDrawer();
+  });
+
   /* ---- 更新チェック：サーバー上のこのページを取り直して、
      gh-buildの値が変わっていたら更新があったとみなす ---- */
   var buildMeta = document.querySelector('meta[name="gh-build"]');
