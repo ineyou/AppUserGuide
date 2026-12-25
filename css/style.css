@@ -249,6 +249,32 @@ main section[id] p {
   background: #e8262a;
   font-weight: 700;
 }
+/* 項目のタイトルの番号（青）。順番に自動で付くので、項目を足したり消したりしてもずれない */
+.gh-numbered {
+  counter-reset: gh-item;
+}
+.gh-numbered > section[id] {
+  counter-increment: gh-item;
+  margin-top: 44px;
+}
+.gh-numbered > section[id] > h3 {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.5;
+}
+.gh-numbered > section[id] > h3::before {
+  content: counter(gh-item);
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #2c56b0;
+  color: #fff;
+  font-size: 15px;
+  line-height: 28px;
+  text-align: center;
+}
 .gh-list {
   margin: 8px 0;
   padding-left: 1.3em;
