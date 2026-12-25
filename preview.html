@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Appユーザーガイド（preview）</title>
-<meta name="gh-build" content="2026-12-25T00:07+09:00">
+<meta name="gh-build" content="2026-12-25T11:25+09:00">
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAAEkElEQVRYhcWXS2hUVxjHf9+9dx4xT5M4EaPGouKD1AcRpGAX0kUsClJaoaTYhaV0UXDRXWmh7gTd6aqxBYu4KIWCtFRoQRRrQy2B1qBRq8SomAdJTMbEzOTOvf8u5pHMZFqrqPkWw7nn9Tvf+b7zP2eMObb/6GAiE3oHQ7Qbaa1QJQJJSAKEct/5MhIi1y5QdkB2DOTLEyZ6A+M0SZ04e3xtOs+0fKHjyOg+EX4diur8pM8JXmiThEnXM8ZbPx9ed72wgI4jo/tCwm8l7EXCmW0bDcLwtV+Obvzb9h8dTGTk3nrRnlPSJrgys2iwzcmE3sEFgIO0yZtM7HdCtGcB4Pl533eQVi8EPMfc4ghVLRAcSXVeOXjbmhgrEx5Ni10cg5Qf4vuif9inf8jn7nCa9EzxpFHPWJmI0rI0QsuSKJGIEY8YYSgejPncGUjRdfURZmJvIsWFkQhjvuGV8/yDXbU01rhIIsw6gwShsn2m0+LyjSkuXplCiNdbK9m+oZKKmIMZOGaYkSuDmTE87tN1LclHLY9pr5+mvdHh097q7AJKt/1JFosaO1or2bY2DkA85mJmTxglDrR109S8mfD+NIloSFMswCsbc7Le+n5YtAPK7UAo8LxioO+HOW+zHs/dgUjEqB3t5N11F+kZ7eOvZXs5ez7gWtLFK5dwIB4mZ+gfmKJQBYVkkmB9S00BnsmEXO9PZqFQ2I3st2iNnKZi8hJgtLbEOXm5n66xVQgVh6CgB0BFzCNRHyeX3LmsBccxGupiSCITBEC2LlFfkYXnwOTgy1MncccvgRlatIkzPc2curyqcBK8fztqEc+oiLuEmoWHgFsm1GZGPOoWwA5gJmpHT+BO/ppdUeVmzvSs4NiFV4tEzyt/zuHhoxl6+5KzKZk//4BhbF23uLCAIAi5cWei0O4A693TxO33AvxxfBPHLiwvVlyEV1ZkgCWL49RVRYqTEHAdy9XNhsDzHNo2NGAIM1Ex1Ik3MQtXzRaS3huIa0VwBF45hQNITvo8GJmejX82U3hlaRXmFMchCET/0BSGWJE6ied3FcG15E14ODMPngvBfHkFqK2KUFPplRWisEQqXNdY3VxNfODLInhYsxU1thdePaVwEE5ZbX8GC1NjJIenwPGgcjNB9RaChvaiPqVwSTjlLpZnseG+bvzxu4z72wiq2wgads3vVAKXyCXhvHv66UwS5879xtvvfUKsfiUZM8oJcymcvBCVXqlPa2ZGx8df4PzHdaDc71x4NglL4EJ8d36MR9MBQ+M+gS/iMSMacWhu8GhpirGmOc6yxmgR4N5wmlv3H3NnMMW94TSpmYDpVIDnGYm6CDWL3HlwSdiez2/rWR4Tq5qi7Npeh4CzXWP0DaTmiUy5mM+FA9juz26NI2qf8iVTfIWXvin/J1xS0pH4c4HggG47Jp1aELiEZD84U7H73yD1vHw4ExlLH3fOH9qZMQvfQRp9iXCF6EB3584RB+Cnwxtuho7tEOp9GZ6H6J0/vtrxPXP/HQPsO3Q1Oj6lDxEdEhsl1T0n+CTSTWE/Zix9vLtz50ie+Q9v3kxHtFB31wAAAABJRU5ErkJggg==">
 <style>
 /* ===== Appユーザーガイド 共通スタイル ===== */
@@ -261,9 +261,55 @@ main section[id] h3 {
 </div>
 
 <div id="gh-page-hitome-calendar">
-  <main style="max-width: 640px; margin: 0 auto; padding: 20px;">
-    <p style="color:#888; font-size:0.9em;">（準備中）ここにひとめ予定カレンダーの使い方を書いていきます。</p>
-  </main>
+<template class="gh-page-toc">
+  <div class="gh-toc-heading">■ 基本機能</div>
+  <ul class="gh-toc-list">
+    <li><a href="#hitome-kihon-douki">iPhoneの「カレンダー」と同期する</a></li>
+    <li><a href="#hitome-kihon-settei">最初の設定（予定の保存のしかたを選ぶ）</a></li>
+    <li><a href="#hitome-kihon-ireru">予定を入れる</a></li>
+    <li><a href="#hitome-kihon-naosu">予定を直す・消す</a></li>
+    <li><a href="#hitome-kihon-nannichi">何日も続く予定を入れる（長押ししてなぞる）</a></li>
+    <li><a href="#hitome-kihon-alarm">時刻とアラームをつける</a></li>
+    <li><a href="#hitome-kihon-hyouji">表示形式を切り替える（縦一覧・月・週・2列・縦連続）</a></li>
+    <li><a href="#hitome-kihon-kakudai">表示を拡大する・列の幅を変える</a></li>
+  </ul>
+
+  <div class="gh-toc-heading">■ 便利な使い方</div>
+  <ul class="gh-toc-list">
+    <li><a href="#hitome-benri-mark">マークと定型文を使う</a></li>
+    <li><a href="#hitome-benri-mark-henshu">マークと定型文を自分用に変える</a></li>
+    <li><a href="#hitome-benri-iro">色や文字の大きさを変える</a></li>
+    <li><a href="#hitome-benri-reminder">リマインダーを読み込む</a></li>
+    <li><a href="#hitome-benri-pro">PRO機能（縦連続、広告なしでの編集）</a></li>
+  </ul>
+
+  <div class="gh-toc-heading">■ 困ったとき</div>
+  <ul class="gh-toc-list">
+    <li><a href="#hitome-komatta-denai">カレンダーの予定が出てこない</a></li>
+    <li><a href="#hitome-komatta-pro">PROを買ったのに使えない</a></li>
+  </ul>
+</template>
+<main style="max-width: 640px; margin: 0 auto; padding: 20px;">
+
+  <div style="margin-top:4px;">
+    <section id="hitome-kihon-douki"><h3>iPhoneの「カレンダー」と同期する</h3><p style="color:#888; font-size:0.9em;">（準備中）</p></section>
+    <section id="hitome-kihon-settei"><h3>最初の設定（予定の保存のしかたを選ぶ）</h3><p style="color:#888; font-size:0.9em;">（準備中）</p></section>
+    <section id="hitome-kihon-ireru"><h3>予定を入れる</h3><p style="color:#888; font-size:0.9em;">（準備中）</p></section>
+    <section id="hitome-kihon-naosu"><h3>予定を直す・消す</h3><p style="color:#888; font-size:0.9em;">（準備中）</p></section>
+    <section id="hitome-kihon-nannichi"><h3>何日も続く予定を入れる（長押ししてなぞる）</h3><p style="color:#888; font-size:0.9em;">（準備中）</p></section>
+    <section id="hitome-kihon-alarm"><h3>時刻とアラームをつける</h3><p style="color:#888; font-size:0.9em;">（準備中）</p></section>
+    <section id="hitome-kihon-hyouji"><h3>表示形式を切り替える（縦一覧・月・週・2列・縦連続）</h3><p style="color:#888; font-size:0.9em;">（準備中）</p></section>
+    <section id="hitome-kihon-kakudai"><h3>表示を拡大する・列の幅を変える</h3><p style="color:#888; font-size:0.9em;">（準備中）</p></section>
+    <section id="hitome-benri-mark"><h3>マークと定型文を使う</h3><p style="color:#888; font-size:0.9em;">（準備中）</p></section>
+    <section id="hitome-benri-mark-henshu"><h3>マークと定型文を自分用に変える</h3><p style="color:#888; font-size:0.9em;">（準備中）</p></section>
+    <section id="hitome-benri-iro"><h3>色や文字の大きさを変える</h3><p style="color:#888; font-size:0.9em;">（準備中）</p></section>
+    <section id="hitome-benri-reminder"><h3>リマインダーを読み込む</h3><p style="color:#888; font-size:0.9em;">（準備中）</p></section>
+    <section id="hitome-benri-pro"><h3>PRO機能（縦連続、広告なしでの編集）</h3><p style="color:#888; font-size:0.9em;">（準備中）</p></section>
+    <section id="hitome-komatta-denai"><h3>カレンダーの予定が出てこない</h3><p style="color:#888; font-size:0.9em;">（準備中）</p></section>
+    <section id="hitome-komatta-pro"><h3>PROを買ったのに使えない</h3><p style="color:#888; font-size:0.9em;">（準備中）</p></section>
+  </div>
+
+</main>
 </div>
 
 <div id="gh-page-haichi">
