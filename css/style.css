@@ -275,19 +275,28 @@ main section[id] p {
   line-height: 28px;
   text-align: center;
 }
-/* App Storeへのボタン */
+/* App Storeへのバッジ（Apple公式の画像。色や形は変えない）。QRコードは画面の広いパソコンだけに出す */
 .gh-store {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
   margin: 0 0 32px;
-  text-align: center;
 }
-.gh-store a {
-  display: inline-block;
-  padding: 12px 28px;
-  border-radius: 999px;
-  background: #2c56b0;
-  color: #fff;
-  font-weight: 700;
-  text-decoration: none;
+.gh-store-badge {
+  display: block;
+  height: 48px;
+  width: auto;
+}
+.gh-store-qr {
+  display: none;
+  width: 120px;
+  height: 120px;
+}
+@media (min-width: 768px) {
+  .gh-store-qr {
+    display: block;
+  }
 }
 .gh-list {
   margin: 8px 0;
