@@ -169,32 +169,47 @@
   var currentBuild = buildMeta && buildMeta.getAttribute("content");
   var checking = false;
 
-  function setSpin(on) {
-    if (on) refreshBtn.classList.add("gh-spin");
-    else refreshBtn.classList.remove("gh-spin");
+  var MIN_SPIN = 800;      // 通信が一瞬で終わっても、回っているのが見えるようにする（ミリ秒）
+  var spinStart = 0;
+
+  function startSpin() {
+    if (!spinStart) spinStart = Date.now();
+    refreshBtn.classList.add("gh-spin");
+  }
+  // 最低 MIN_SPIN は回してから、next を実行する
+  function afterSpin(next) {
+    if (!spinStart) { next(); return; }
+    setTimeout(next, Math.max(0, MIN_SPIN - (Date.now() - spinStart)));
+  }
+  function stopSpin() {
+    spinStart = 0;
+    refreshBtn.classList.remove("gh-spin");
   }
 
   function checkForUpdate(manual) {
-    if (!currentBuild || checking) return;
+    if (!currentBuild) return;
+    if (manual) startSpin();   // 自動チェックの通信中に押されたときも回す
+    if (checking) return;
     checking = true;
-    if (manual) setSpin(true);
-    fetch(location.href, { cache: "no-store" })
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+    fetch(location.href, { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
       .then(function (res) { return res.text(); })
       .then(function (html) {
         var m = html.match(/<meta\s+name=["']gh-build["']\s+content=["']([^"']*)["']/i);
-        var remoteBuild = m && m[1];
-        if (remoteBuild && remoteBuild !== currentBuild) {
-          location.reload();
+        return !!(m && m[1] && m[1] !== currentBuild);
+      })
+      .catch(function () { return false; })
+      .then(function (updated) {
+        clearTimeout(timer);
+        if (updated) {
+          startSpin();         // 読み込み直しが終わるまで回し続ける
+          afterSpin(function () { location.reload(); });
           return;
         }
-        if (manual) {
-          setSpin(false);
-        }
-      })
-      .catch(function () {
-        if (manual) setSpin(false);
-      })
-      .then(function () { checking = false; });
+        checking = false;
+        afterSpin(function () { if (!checking) stopSpin(); });
+      });
   }
 
   refreshBtn.addEventListener("click", function () {

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Appユーザーガイド（preview）</title>
-<meta name="gh-build" content="2026-12-25T11:32+09:00">
+<meta name="gh-build" content="2026-12-25T11:33+09:00">
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAAEkElEQVRYhcWXS2hUVxjHf9+9dx4xT5M4EaPGouKD1AcRpGAX0kUsClJaoaTYhaV0UXDRXWmh7gTd6aqxBYu4KIWCtFRoQRRrQy2B1qBRq8SomAdJTMbEzOTOvf8u5pHMZFqrqPkWw7nn9Tvf+b7zP2eMObb/6GAiE3oHQ7Qbaa1QJQJJSAKEct/5MhIi1y5QdkB2DOTLEyZ6A+M0SZ04e3xtOs+0fKHjyOg+EX4diur8pM8JXmiThEnXM8ZbPx9ed72wgI4jo/tCwm8l7EXCmW0bDcLwtV+Obvzb9h8dTGTk3nrRnlPSJrgys2iwzcmE3sEFgIO0yZtM7HdCtGcB4Pl533eQVi8EPMfc4ghVLRAcSXVeOXjbmhgrEx5Ni10cg5Qf4vuif9inf8jn7nCa9EzxpFHPWJmI0rI0QsuSKJGIEY8YYSgejPncGUjRdfURZmJvIsWFkQhjvuGV8/yDXbU01rhIIsw6gwShsn2m0+LyjSkuXplCiNdbK9m+oZKKmIMZOGaYkSuDmTE87tN1LclHLY9pr5+mvdHh097q7AJKt/1JFosaO1or2bY2DkA85mJmTxglDrR109S8mfD+NIloSFMswCsbc7Le+n5YtAPK7UAo8LxioO+HOW+zHs/dgUjEqB3t5N11F+kZ7eOvZXs5ez7gWtLFK5dwIB4mZ+gfmKJQBYVkkmB9S00BnsmEXO9PZqFQ2I3st2iNnKZi8hJgtLbEOXm5n66xVQgVh6CgB0BFzCNRHyeX3LmsBccxGupiSCITBEC2LlFfkYXnwOTgy1MncccvgRlatIkzPc2curyqcBK8fztqEc+oiLuEmoWHgFsm1GZGPOoWwA5gJmpHT+BO/ppdUeVmzvSs4NiFV4tEzyt/zuHhoxl6+5KzKZk//4BhbF23uLCAIAi5cWei0O4A693TxO33AvxxfBPHLiwvVlyEV1ZkgCWL49RVRYqTEHAdy9XNhsDzHNo2NGAIM1Ex1Ik3MQtXzRaS3huIa0VwBF45hQNITvo8GJmejX82U3hlaRXmFMchCET/0BSGWJE6ied3FcG15E14ODMPngvBfHkFqK2KUFPplRWisEQqXNdY3VxNfODLInhYsxU1thdePaVwEE5ZbX8GC1NjJIenwPGgcjNB9RaChvaiPqVwSTjlLpZnseG+bvzxu4z72wiq2wgads3vVAKXyCXhvHv66UwS5879xtvvfUKsfiUZM8oJcymcvBCVXqlPa2ZGx8df4PzHdaDc71x4NglL4EJ8d36MR9MBQ+M+gS/iMSMacWhu8GhpirGmOc6yxmgR4N5wmlv3H3NnMMW94TSpmYDpVIDnGYm6CDWL3HlwSdiez2/rWR4Tq5qi7Npeh4CzXWP0DaTmiUy5mM+FA9juz26NI2qf8iVTfIWXvin/J1xS0pH4c4HggG47Jp1aELiEZD84U7H73yD1vHw4ExlLH3fOH9qZMQvfQRp9iXCF6EB3584RB+Cnwxtuho7tEOp9GZ6H6J0/vtrxPXP/HQPsO3Q1Oj6lDxEdEhsl1T0n+CTSTWE/Zix9vLtz50ie+Q9v3kxHtFB31wAAAABJRU5ErkJggg==">
 <style>
 /* ===== Appユーザーガイド 共通スタイル ===== */
@@ -64,6 +64,9 @@ a { color: inherit; text-decoration: none; }
   justify-content: center;
   color: #999;
   cursor: pointer;
+}
+.gh-header-refresh.gh-spin {
+  color: #1f78ff;
 }
 .gh-header-refresh.gh-spin svg {
   animation: gh-spin 0.8s linear infinite;
@@ -607,7 +610,7 @@ main section[id] h3 {
     setTimeout(function () {
       refreshBtn.classList.remove("gh-spin");
       refreshing = false;
-    }, 600);
+    }, 800);
   });
 })();
 </script>
