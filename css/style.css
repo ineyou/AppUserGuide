@@ -249,6 +249,11 @@ main section[id] p {
   background: #e8262a;
   font-weight: 700;
 }
+.gh-list {
+  margin: 8px 0;
+  padding-left: 1.3em;
+  line-height: 1.75;
+}
 .gh-fig {
   display: block;
   width: 100%;
