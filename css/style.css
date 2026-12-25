@@ -244,6 +244,11 @@ main section[id] p {
   line-height: 24px;
   text-align: center;
 }
+/* 画像の赤い矢印の番号と対応する番号 */
+.gh-step.gh-step-red {
+  background: #e8262a;
+  font-weight: 700;
+}
 .gh-fig {
   display: block;
   width: 100%;
