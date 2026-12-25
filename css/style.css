@@ -224,6 +224,45 @@ main section[id] {
 main section[id] h3 {
   margin-bottom: 6px;
 }
+main section[id] h4 {
+  margin: 26px 0 6px;
+  font-size: 1em;
+}
+main section[id] p {
+  margin: 8px 0;
+  line-height: 1.75;
+}
+.gh-step {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #2c56b0;
+  color: #fff;
+  font-size: 14px;
+  line-height: 24px;
+  text-align: center;
+}
+.gh-fig {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  margin: 12px auto;
+  border: 1px solid #dfe3e8;
+  border-radius: 12px;
+}
+main section[id] .gh-note {
+  color: #666;
+  font-size: 0.88em;
+}
+.gh-caution {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #fff4e5;
+  font-size: 0.93em;
+}
 
 /* ---- アプリ詳細ページ：一番上の紹介画像（横スクロール、押すと大きく表示） ---- */
 .gh-shots {
