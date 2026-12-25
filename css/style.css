@@ -237,8 +237,8 @@ main section[id] h3 {
   scroll-padding: 0 20px;
 }
 .gh-shot {
-  /* 画面に3枚と、続きがあるとわかるよう4枚目が少し見える幅 */
-  flex: 0 0 calc((100% - 24px) / 3.2);
+  /* 画面に3枚と、続きがあるとわかるよう4枚目が約18pxだけ見える幅 */
+  flex: 0 0 calc((100% - 22px) / 3);
   max-width: 150px;
   scroll-snap-align: start;
   padding: 0;
