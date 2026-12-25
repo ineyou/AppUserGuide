@@ -115,6 +115,54 @@
     if (a) closeDrawer();
   });
 
+  /* ---- 紹介画像：押すと大きく表示。横にスワイプで次の画像、押すと閉じる ---- */
+  document.addEventListener("click", function (e) {
+    var shot = e.target.closest ? e.target.closest(".gh-shot") : null;
+    if (!shot) return;
+    var shots = Array.prototype.slice.call(shot.parentNode.querySelectorAll(".gh-shot"));
+    var viewer = document.createElement("div");
+    viewer.className = "gh-viewer";
+    viewer.setAttribute("role", "dialog");
+    viewer.setAttribute("aria-label", "画像を大きく表示");
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "gh-viewer-close";
+    closeBtn.setAttribute("aria-label", "閉じる");
+    closeBtn.innerHTML = "&times;";
+    var row = document.createElement("div");
+    row.className = "gh-viewer-row";
+    shots.forEach(function (s) {
+      var src = s.querySelector("img");
+      var item = document.createElement("div");
+      item.className = "gh-viewer-item";
+      var img = document.createElement("img");
+      img.src = src.src;
+      img.alt = src.alt;
+      item.appendChild(img);
+      row.appendChild(item);
+    });
+    viewer.appendChild(closeBtn);
+    viewer.appendChild(row);
+    document.body.appendChild(viewer);
+    document.body.classList.add("gh-drawer-locked");
+    row.scrollLeft = row.clientWidth * shots.indexOf(shot);
+    closeBtn.focus({ preventScroll: true });
+
+    function onKey(ev) {
+      if (ev.key === "Escape") close();
+      if (ev.key === "ArrowRight") row.scrollBy({ left: row.clientWidth, behavior: "smooth" });
+      if (ev.key === "ArrowLeft") row.scrollBy({ left: -row.clientWidth, behavior: "smooth" });
+    }
+    function close() {
+      document.removeEventListener("keydown", onKey);
+      document.body.classList.remove("gh-drawer-locked");
+      document.body.removeChild(viewer);
+      shot.focus({ preventScroll: true });
+    }
+    document.addEventListener("keydown", onKey);
+    viewer.addEventListener("click", close);
+  });
+
   /* ---- 更新チェック：サーバー上のこのページを取り直して、
      gh-buildの値が変わっていたら更新があったとみなす ---- */
   var buildMeta = document.querySelector('meta[name="gh-build"]');
