@@ -136,7 +136,8 @@
       var item = document.createElement("div");
       item.className = "gh-viewer-item";
       var img = document.createElement("img");
-      img.src = src.src;
+      img.loading = "lazy";
+      img.src = src.getAttribute("data-full") || src.src;
       img.alt = src.alt;
       item.appendChild(img);
       row.appendChild(item);
