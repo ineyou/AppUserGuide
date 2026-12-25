@@ -298,6 +298,41 @@ main section[id] p {
     display: block;
   }
 }
+/* 便利機能まとめの枠 */
+.gh-summary {
+  margin: 0 0 40px;
+  padding: 18px 20px;
+  border: 2px solid #2c56b0;
+  border-radius: 14px;
+  background: #eef4ff;
+}
+.gh-summary-title {
+  margin: 0 0 10px;
+  color: #2c56b0;
+  font-size: 1.1em;
+  font-weight: 700;
+  text-align: center;
+}
+.gh-summary ul {
+  margin: 0;
+  padding-left: 1.3em;
+  font-weight: 700;
+  line-height: 1.9;
+}
+.gh-summary li::marker {
+  color: #2c56b0;
+}
+.gh-pro {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 8px;
+  border: 2px solid #b8892f;
+  border-radius: 999px;
+  background: #fff;
+  color: #94690f;
+  font-size: 0.8em;
+  line-height: 1.5;
+}
 .gh-list {
   margin: 8px 0;
   padding-left: 1.3em;
